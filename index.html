@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이벤트 신청</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f7f7f7;
+}
+
+.header {
+    padding: 16px;
+    text-align: center;
+    font-weight: bold;
+    border-bottom: 1px solid #eee;
+    background: white;
+}
+
+.container {
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    background: #00c4b4;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.success-title {
+    font-size: 14px;
+    color: gray;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.success-time {
+    text-align: center;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #888;
+}
+
+.success-main {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 40px;
+}
+
+.success-desc {
+    margin-top: 12px;
+    color: #666;
+    font-size: 14px;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">이벤트</div>
+
+<!-- 폼 화면 -->
+<div class="container" id="formPage">
+  <div class="card">
+    <input type="text" placeholder="이름">
+    <input type="email" placeholder="이메일">
+    <button onclick="submitForm()">제출하기</button>
+  </div>
+</div>
+
+<!-- 완료 화면 -->
+<div class="container hidden" id="successPage">
+  <div class="success-title">신청 완료</div>
+  <div class="success-time" id="submitTime"></div>
+
+  <div class="success-main" id="eventTitle"></div>
+
+  <div class="success-desc">
+    이벤트 신청이 접수되었습니다.<br>
+    입력하신 정보는 수정하실 수 없습니다.
+  </div>
+
+  <button style="margin-top:40px;">확인</button>
+</div>
+
+<script>
+async function submitForm() {
+
+    const response = await fetch('/submit', {
+        method: 'POST'
+    });
+
+    const data = await response.json();
+
+    document.getElementById("eventTitle").innerText =
+        `${data.datePrefix} Mnet 엠카운트다운 사전 참여 신청`;
+
+    document.getElementById("submitTime").innerText =
+        `제출 시각: ${data.time}`;
+
+    document.getElementById("formPage").classList.add("hidden");
+    document.getElementById("successPage").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
